@@ -1,5 +1,5 @@
 INCDIRS = -Iinclude
-CXX = skm g++ $(INCDIRS)
+CXX = skm g++ $(INCDIRS) -Ofast
 src = $(wildcard src/*.cpp)
 obj = $(src:.cpp=.o)
 
@@ -14,11 +14,9 @@ else
     endif
 endif
 
-OSFLAGS = -O3
-
 ArcadeMachine: $(obj)
 	-.scripts/generate-stats.sh
-	$(CXX) -o $@ $^ $(LDFLAGS) $(OSFLAGS)
+	$(CXX) -o $@ $^ $(LDFLAGS) 
 
 clean:
 	rm $(obj)
